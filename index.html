@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSync — Resume Builder &amp; ATS Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <div class="brand-text">
+          <span class="brand-name">SkillSync</span>
+          <span class="brand-credit">by Tayyab &amp; Muzammal</span>
+        </div>
+      </div>
+      <button type="button" id="btn-about" class="btn-ghost btn-sm" aria-haspopup="dialog">
+        Creators
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <button
+        type="button"
+        id="ats-meter-btn"
+        class="ats-meter"
+        aria-label="Jump to ATS checklist"
+        title="Click to view ATS breakdown"
+      >
+        <div class="ats-meter-meta">
+          <span class="ats-label">ATS Match</span>
+          <span id="ats-status-text" class="ats-status">Needs Work</span>
+        </div>
+        <div class="ats-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ats-progressbar">
+          <div id="ats-bar-fill" class="ats-fill"></div>
+        </div>
+        <span id="ats-score-value" class="ats-score">0%</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="swatch-group" role="group" aria-label="Resume accent color">
+        <button type="button" class="swatch-btn is-active" data-accent="#134E4A" style="--swatch: #134E4A" title="Deep Teal" aria-label="Deep Teal accent"></button>
+        <button type="button" class="swatch-btn" data-accent="#1E293B" style="--swatch: #1E293B" title="Slate Ink" aria-label="Slate Ink accent"></button>
+        <button type="button" class="swatch-btn" data-accent="#7F1D1D" style="--swatch: #7F1D1D" title="Oxblood" aria-label="Oxblood accent"></button>
+        <button type="button" class="swatch-btn" data-accent="#14532D" style="--swatch: #14532D" title="Forest" aria-label="Forest accent"></button>
+      </div>
+      <button type="button" id="btn-reset" class="btn-secondary btn-sm">Reset Sample</button>
+      <button type="button" id="btn-download" class="btn-primary btn-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Download PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile View Switcher -->
+  <div class="mobile-tabs" role="tablist" aria-label="Workspace view">
+    <button type="button" id="mobile-tab-editor" class="mobile-tab is-active" role="tab" aria-selected="true">
+      Editor
+    </button>
+    <button type="button" id="mobile-tab-preview" class="mobile-tab" role="tab" aria-selected="false">
+      A4 Preview
+    </button>
+  </div>
+
+  <!-- Split-Screen Workspace -->
+  <div class="workspace" id="workspace">
+    <!-- Left Panel: Form Editor -->
+    <aside class="editor-pane" id="editor-pane" aria-label="Resume editor">
+      <div class="editor-scroll">
+        <!-- 1. Personal Info -->
+        <section class="editor-section is-open" id="section-personal">
+          <button type="button" class="section-trigger" aria-expanded="true" data-section="section-personal">
+            <span class="section-title">Personal Info</span>
+            <span class="section-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="section-body">
+            <div class="field-grid">
+              <div class="field">
+                <label for="input-name">Full Name</label>
+                <input type="text" id="input-name" placeholder="e.g. M. Tayyab Riaz" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="input-title">Target Role</label>
+                <input type="text" id="input-title" placeholder="e.g. Full-Stack Web Developer" />
+              </div>
+              <div class="field">
+                <label for="input-email">Email</label>
+                <input type="email" id="input-email" placeholder="name@example.com" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="input-phone">Phone / WhatsApp</label>
+                <input type="tel" id="input-phone" placeholder="0305-1504191" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="input-location">Location</label>
+                <input type="text" id="input-location" placeholder="Lahore, Pakistan" />
+              </div>
+              <div class="field">
+                <label for="input-link">LinkedIn / GitHub</label>
+                <input type="url" id="input-link" placeholder="https://github.com/username" />
+              </div>
+            </div>
+            <div class="field field-full">
+              <div class="label-row">
+                <label for="input-summary">Professional Summary</label>
+                <span id="summary-word-count" class="hint-text">0 words</span>
+              </div>
+              <textarea
+                id="input-summary"
+                rows="4"
+                placeholder="Write 40+ words summarizing your experience, core stack, and measurable impact..."
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Work Experience -->
+        <section class="editor-section is-open" id="section-experience">
+          <button type="button" class="section-trigger" aria-expanded="true" data-section="section-experience">
+            <span class="section-title">Work Experience</span>
+            <span class="section-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="section-body">
+            <div id="experience-list" class="item-list"></div>
+            <button type="button" id="btn-add-experience" class="btn-add">+ Add Experience</button>
+          </div>
+        </section>
+
+        <!-- 3. Projects -->
+        <section class="editor-section is-open" id="section-projects">
+          <button type="button" class="section-trigger" aria-expanded="true" data-section="section-projects">
+            <span class="section-title">Projects</span>
+            <span class="section-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="section-body">
+            <div id="projects-list" class="item-list"></div>
+            <button type="button" id="btn-add-project" class="btn-add">+ Add Project</button>
+          </div>
+        </section>
+
+        <!-- 4. Education -->
+        <section class="editor-section" id="section-education">
+          <button type="button" class="section-trigger" aria-expanded="false" data-section="section-education">
+            <span class="section-title">Education</span>
+            <span class="section-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="section-body">
+            <div id="education-list" class="item-list"></div>
+            <button type="button" id="btn-add-education" class="btn-add">+ Add Education</button>
+          </div>
+        </section>
+
+        <!-- 5. Skills -->
+        <section class="editor-section" id="section-skills">
+          <button type="button" class="section-trigger" aria-expanded="false" data-section="section-skills">
+            <span class="section-title">Skills</span>
+            <span class="section-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="section-body">
+            <div class="skill-input-row">
+              <input
+                type="text"
+                id="skill-input"
+                placeholder="Type a skill and press Enter (e.g. TypeScript)"
+                aria-label="Add a skill"
+              />
+              <button type="button" id="btn-add-skill" class="btn-secondary btn-sm">Add</button>
+            </div>
+            <div id="skills-pills" class="skills-pills" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 6. ATS Checklist -->
+        <section class="editor-section is-open" id="section-ats-checklist">
+          <button type="button" class="section-trigger" aria-expanded="true" data-section="section-ats-checklist">
+            <span class="section-title">ATS Checklist</span>
+            <span class="section-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="section-body">
+            <ul id="ats-checklist" class="ats-checklist"></ul>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Live A4 Preview -->
+    <main class="preview-pane" id="preview-pane" aria-label="Live A4 resume preview">
+      <div class="preview-toolbar">
+        <div class="layout-switcher" role="group" aria-label="Resume layout">
+          <button type="button" class="layout-btn is-active" data-layout="modern">Two-Column Modern</button>
+          <button type="button" class="layout-btn" data-layout="classic">Single-Column Classic</button>
+        </div>
+        <span class="paper-meta">A4 · 210 × 297 mm</span>
+      </div>
+
+      <div class="paper-stage">
+        <article id="resume-sheet" class="a4-sheet layout-modern" aria-label="Resume preview sheet">
+          <div id="resume-content"></div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- Creators Modal -->
+  <div id="about-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="about-modal-title">SkillSync Project Team</h2>
+        <button type="button" id="btn-close-about" class="btn-icon" aria-label="Close modal">×</button>
+      </div>
+      <p class="modal-desc">
+        Built as a real-time resume studio and transparent ATS analyzer for our university web engineering presentation.
+      </p>
+      <div class="creator-list">
+        <div class="creator-row">
+          <div>
+            <strong>M. Tayyab Riaz</strong>
+            <span>Lead Developer · Phone: 0305-1504191</span>
+          </div>
+          <a
+            href="https://wa.me/923051504191"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            WhatsApp
+          </a>
+        </div>
+        <div class="creator-row">
+          <div>
+            <strong>Muzammal Hussain</strong>
+            <span>Co-Developer &amp; Presentation Partner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
